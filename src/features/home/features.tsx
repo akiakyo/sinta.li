@@ -1,20 +1,41 @@
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import { buttonClass } from '../../shared/button';
 import { Logo } from '../../shared/brand/logo';
-import { Icon, type IconName } from '../../shared/icons/icon';
+import { Icon } from '../../shared/icons/icon';
 import { Reveal } from '../../shared/motion/reveal';
-import { HomeArt } from '../art/home-art';
+import { ChartArt } from '../art/chart-art';
+import { LinkArt } from '../art/link-art';
 import { PhoneArt } from '../art/phone-art';
-import { ListPreview } from './list-preview';
+import { toTool } from './to-tool';
 
-const Words = ({ icon, title, children }: { icon: IconName; title: string; children: ReactNode }) => (
-  <div data-lively>
-    <h3 className="flex items-center gap-2.5 font-serif text-2xl">
-      <Icon name={icon} size={32} />
-      {title}
-    </h3>
-    <p className="mt-2 text-pretty text-muted">{children}</p>
-  </div>
-);
+// only things that work today. each one is art, words, what is in it, and a way to try it (aky, 2026-12-27)
+const PARTS: { art: ReactNode; title: string; text: string; has: string[]; to: string; action: string }[] = [
+  {
+    art: <LinkArt />,
+    title: 'Short links',
+    text: 'Turn an address nobody can type into one people remember. Write the ending yourself, like sinta.li/org-week, or let us pick one.',
+    has: ['Your own ending', 'No look-alike letters', 'Check it with a +', 'Delete anytime'],
+    to: '/',
+    action: 'Shorten a Link',
+  },
+  {
+    art: <ChartArt />,
+    title: 'Link analytics',
+    text: 'Open any of your links and watch the clicks come in. We count clicks, not people, so nobody gets followed around.',
+    has: ['Updates live', 'Clicks by day', 'Countries', 'Where they came from'],
+    to: '/',
+    action: 'Make a Link to Track',
+  },
+  {
+    art: <PhoneArt />,
+    title: 'QR codes',
+    text: 'Every short link comes with one. You can also make a code for plain text, or for the Wi-Fi so guests stop asking.',
+    has: ['Five colors', 'PNG and SVG', 'Wi-Fi codes', 'Made on your device'],
+    to: '/qr',
+    action: 'Make a QR Code',
+  },
+];
 
 export const Features = () => (
   <section aria-labelledby="features">
@@ -23,30 +44,28 @@ export const Features = () => (
       <h2 id="features" className="mt-4 font-serif text-4xl tracking-tight text-balance sm:text-5xl">
         What comes with every link
       </h2>
-      <p className="mx-auto mt-4 max-w-150 text-lg text-balance text-muted">A short address, a QR code and a click count. No account needed.</p>
     </Reveal>
-
-    <div className="mt-14 grid gap-x-6 gap-y-12 md:grid-cols-3">
-      <Reveal className="space-y-5 md:col-span-2">
-        <HomeArt />
-        <Words icon="link" title="Your own ending">
-          Write it yourself, like sinta.li/org-week. Or leave it to us: we skip look-alike letters, so it’s easy to read out loud.
-        </Words>
-      </Reveal>
-      <Reveal className="space-y-5" wait={0.05}>
-        <PhoneArt />
-        <Words icon="qr" title="A QR code">
-          Pick from five colors, then download it as a PNG or SVG.
-        </Words>
-      </Reveal>
-      <Reveal className="grid items-center gap-x-6 gap-y-5 md:col-span-3 md:grid-cols-3">
-        <div className="md:order-last md:col-span-2">
-          <ListPreview />
-        </div>
-        <Words icon="chart" title="A click count">
-          Your links stay listed in your browser with how many times each was opened. We count clicks, not people.
-        </Words>
-      </Reveal>
-    </div>
+    <ul className="mt-14 grid gap-x-8 gap-y-16 md:grid-cols-3">
+      {PARTS.map(({ art, title, text, has, to, action }, i) => (
+        <li key={title}>
+          <Reveal wait={i * 0.05} className="flex h-full flex-col">
+            {art}
+            <h3 className="mt-6 font-serif text-2xl">{title}</h3>
+            <p className="mt-2 text-pretty text-muted">{text}</p>
+            <ul className="mt-5 mb-6 grid grid-cols-2 gap-x-3 gap-y-2.5 md:grid-cols-1 lg:grid-cols-2">
+              {has.map((what) => (
+                <li key={what} className="flex items-start gap-2 text-[0.9375rem]/6">
+                  <Icon name="check" size={22} plain />
+                  {what}
+                </li>
+              ))}
+            </ul>
+            <Link to={to} preventScrollReset onClick={toTool} className={`mt-auto self-start ${buttonClass('secondary')}`}>
+              {action}
+            </Link>
+          </Reveal>
+        </li>
+      ))}
+    </ul>
   </section>
 );

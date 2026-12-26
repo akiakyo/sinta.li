@@ -12,8 +12,12 @@ const fromTurso = (a) => (a.type === 'integer' ? Number(a.value) : a.type === 'n
 const toTurso = (v) =>
   v === null ? { type: 'null' } : typeof v === 'number' ? { type: 'integer', value: String(v) } : { type: 'text', value: String(v) };
 
-function run({ stmt }) {
+function run({ type, sql, stmt }) {
   try {
+    if (type === 'sequence') {
+      db.exec(sql);
+      return { type: 'ok', response: { type } };
+    }
     const query = db.prepare(stmt.sql);
     const args = (stmt.args ?? []).map(fromTurso);
     const cols = query.columns();
@@ -36,7 +40,7 @@ createServer((req, res) => {
   req.on('end', () => {
     if (req.url !== '/v2/pipeline') return res.writeHead(404).end();
     const { requests } = JSON.parse(body);
-    const results = requests.map((r) => (r.type === 'execute' ? run(r) : { type: 'ok', response: { type: 'close' } }));
+    const results = requests.map((r) => (r.type !== 'close' ? run(r) : { type: 'ok', response: { type: 'close' } }));
     res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ results }));
   });
 }).listen(3011, '127.0.0.1', () => console.log('local links database on http://127.0.0.1:3011'));

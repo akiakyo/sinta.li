@@ -3,6 +3,7 @@ import { Icon } from '../../shared/icons/icon';
 import { usePageTitle, WIDE } from '../../shared/layout';
 import { Headline } from '../../shared/motion/headline';
 import { Reveal } from '../../shared/motion/reveal';
+import { LiveStats } from '../analytics/live-stats';
 import { MyLinks } from '../my-links/my-links';
 import { QrTool } from '../qr/qr-tool';
 import { ShortenTool } from '../shorten/shorten-tool';
@@ -11,13 +12,12 @@ import { Features } from './features';
 import { Ideas } from './ideas';
 import { Stage } from './stage';
 import { Zeros } from './zeros';
+import './folder.css';
 
 const TABS = [
   { to: '/', label: 'Short Link', icon: 'link' },
   { to: '/qr', label: 'QR Code', icon: 'qr' },
 ] as const;
-
-const INCLUDED = ['Your own endings', 'Click counts', 'Wi-Fi codes'];
 
 /** the tool first, then what it does. both tools stay mounted, so switching tabs loses nothing */
 export function HomePage() {
@@ -36,21 +36,21 @@ export function HomePage() {
 
       <div id="make" className="panel-rise mx-auto mt-8 max-w-280 scroll-mt-4 sm:mt-10 sm:px-5">
         <Stage>
-          <nav aria-label="What to make" className="flex justify-center gap-2">
+          <nav aria-label="What to make" className="flex items-end justify-center gap-2">
             {TABS.map(({ to, label, icon }) => (
               <Link
                 key={to}
                 to={to}
                 preventScrollReset
                 aria-current={onQr === (to === '/qr') ? 'page' : undefined}
-                className="on-art mb-2 flex min-h-13 items-center gap-2 tab-paper px-4 font-semibold text-(--art-ink) aria-[current=page]:mb-0 aria-[current=page]:bg-ground aria-[current=page]:pb-2 aria-[current=page]:text-ink sm:px-6"
+                className="on-art folder-tab flex min-h-12 items-center justify-center gap-2 px-4 font-semibold text-ink aria-[current=page]:min-h-14 sm:min-w-44 sm:px-6"
               >
                 <Icon name={icon} />
                 {label}
               </Link>
             ))}
           </nav>
-          <div className="rounded-3xl bg-ground p-5 sm:p-10">
+          <div className="folder-sheet p-5 pt-7 sm:p-10">
             <div hidden={onQr} className="tab-in">
               <ShortenTool />
             </div>
@@ -61,14 +61,7 @@ export function HomePage() {
         </Stage>
       </div>
 
-      <ul className={`${WIDE} mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2`}>
-        {INCLUDED.map((what) => (
-          <li key={what} data-lively className="flex items-center gap-2">
-            <Icon name="check" size={24} />
-            {what}
-          </li>
-        ))}
-      </ul>
+      <LiveStats />
 
       <div className="mx-auto max-w-150 px-5">
         <MyLinks />

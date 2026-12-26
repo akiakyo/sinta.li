@@ -6,6 +6,7 @@ import { PreviewPage } from './features/preview/preview-page';
 import { HomePage } from './features/home/home-page';
 import { Layout } from './shared/layout';
 import './styles/theme.css';
+import './shared/skeleton/skeleton.css';
 
 const router = createBrowserRouter([
   {

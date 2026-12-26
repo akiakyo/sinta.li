@@ -1,6 +1,7 @@
 import { Icon } from '../../shared/icons/icon';
 import { Link } from 'react-router';
 import { buttonClass } from '../../shared/button';
+import { toTool } from './to-tool';
 
 export const Closing = () => (
   <section aria-labelledby="closing" className="on-art relative overflow-hidden bg-(--art-blush) px-5 py-20 text-center text-(--art-ink) sm:py-28">
@@ -24,7 +25,7 @@ export const Closing = () => (
       <Link
         to="/"
         preventScrollReset
-        onClick={() => document.getElementById('make')?.scrollIntoView({ behavior: document.documentElement.classList.contains('has-motion') ? 'smooth' : 'auto' })}
+        onClick={toTool}
         className={`mt-8 ${buttonClass('primary')}`}
       >
         Shorten a Link

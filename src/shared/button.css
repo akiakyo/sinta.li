@@ -22,29 +22,4 @@
   border-radius: 22px 27px 20px 26px / 27px 21px 26px 22px;
 }
 
-/* the tab that isn't open is a loose piece of paper. the open one joins the sheet under it */
-.tab-paper {
-  border: 2.5px solid var(--art-ink);
-  border-radius: 18px 14px 19px 13px / 15px 19px 13px 18px;
-  background-color: var(--art-cream);
-  box-shadow: 2px 3px 0 var(--art-ink);
-}
-.tab-paper[aria-current='page'] {
-  border-color: transparent;
-  border-radius: 18px 16px 0 0;
-  background-color: var(--ground);
-  box-shadow: none;
-}
-
-/* a crayon line under text-only buttons */
-.art-quiet > span:last-child {
-  background: linear-gradient(var(--icon-fill), var(--icon-fill)) no-repeat 0 100% / 0 3px;
-  transition: background-size 0.2s var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .art-quiet:hover > span:last-child {
-    background-size: 100% 3px;
-  }
-}
-
 /* forced-colors mode drops the shadow and the grain; the border still draws the button */

@@ -1,6 +1,8 @@
 import type { Env } from '../shared/env';
 import { checkSlug, checkUrl, randomSlug } from './rules';
-import { addLink, countClick, deleteLink, findLink, hashKey, readClicks } from './store';
+import { isRobot, sourceOf } from '../stats/sources';
+import { countClick, countLink, readLinkStats, readTotals } from '../stats/store';
+import { addLink, deleteLink, findLink, hashKey, readClicks } from './store';
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const problem = (status: number, message: string, field?: 'url' | 'slug') => json({ message, field }, status);
@@ -12,7 +14,15 @@ async function readBody(req: Request): Promise<Record<string, unknown>> {
   return body && typeof body === 'object' ? (body as Record<string, unknown>) : {};
 }
 
-async function create(req: Request, env: Env): Promise<Response> {
+// one copy per server for a few seconds, so a busy home page doesn't mean a busy database
+let totals: { at: number; body: Awaited<ReturnType<typeof readTotals>> } | undefined;
+
+async function stats(env: Env): Promise<Response> {
+  if (!totals || Date.now() - totals.at > 5000) totals = { at: Date.now(), body: await readTotals(env) };
+  return json(totals.body);
+}
+
+async function create(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   const body = await readBody(req);
   const url = checkUrl(body.url);
   if (!url.ok) return problem(400, url.message, 'url');
@@ -29,11 +39,15 @@ async function create(req: Request, env: Env): Promise<Response> {
 
   if (wanted) {
     if (!(await addLink(env, wanted.value, url.value, keyHash))) return problem(409, 'That ending is taken. Try another one.', 'slug');
+    ctx.waitUntil(countLink(env).catch(console.error));
     return json({ slug: wanted.value, url: url.value, key }, 201);
   }
   for (let tries = 0; tries < 5; tries++) {
     const slug = randomSlug();
-    if (await addLink(env, slug, url.value, keyHash)) return json({ slug, url: url.value, key }, 201);
+    if (await addLink(env, slug, url.value, keyHash)) {
+      ctx.waitUntil(countLink(env).catch(console.error));
+      return json({ slug, url: url.value, key }, 201);
+    }
   }
   throw new Error('no free ending after 5 tries');
 }
@@ -54,14 +68,21 @@ async function clicks(req: Request, env: Env): Promise<Response> {
   return json({ links: found.flat() });
 }
 
-export async function handleApi(req: Request, env: Env, path: string): Promise<Response> {
+export async function handleApi(req: Request, env: Env, ctx: ExecutionContext, path: string): Promise<Response> {
   try {
-    if (path === '/api/links' && req.method === 'POST') return await create(req, env);
+    if (path === '/api/links' && req.method === 'POST') return await create(req, env, ctx);
+    if (path === '/api/stats' && req.method === 'GET') return await stats(env);
 
     const { success } = await env.READ_LIMIT.limit({ key: visitor(req) });
     if (!success) return problem(429, 'Too many requests. Try again in a minute.');
 
     if (path === '/api/clicks' && req.method === 'POST') return await clicks(req, env);
+
+    const tracked = /^\/api\/links\/([a-z0-9_-]{3,32})\/stats$/i.exec(path)?.[1].toLowerCase();
+    if (tracked && req.method === 'GET') {
+      const found = await readLinkStats(env, tracked, await hashKey(req.headers.get('x-link-key') ?? ''));
+      return found ? json(found) : problem(404, 'This link isn’t here anymore.');
+    }
 
     const slug = /^\/api\/links\/([a-z0-9_-]{3,32})$/i.exec(path)?.[1].toLowerCase();
     if (slug && req.method === 'GET') {
@@ -85,7 +106,10 @@ export async function handleApi(req: Request, env: Env, path: string): Promise<R
 export async function followLink(req: Request, env: Env, ctx: ExecutionContext, slug: string): Promise<Response | null> {
   const link = await findLink(env, slug);
   if (link?.status !== 'live') return null;
-  if (req.method === 'GET') ctx.waitUntil(countClick(env, slug).catch(console.error));
+  if (req.method === 'GET' && !isRobot(req.headers.get('user-agent'))) {
+    const country = typeof req.cf?.country === 'string' ? req.cf.country : 'XX';
+    ctx.waitUntil(countClick(env, slug, country, sourceOf(req.headers.get('referer'))).catch(console.error));
+  }
   // 302 and no-store: a permanent redirect would stay in browsers after the link is deleted
   return new Response(null, { status: 302, headers: { location: link.url, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
 }

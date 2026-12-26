@@ -1,0 +1,23 @@
+/* the tool is a paper folder: the open tab and the sheet share one ink line, the other tab is tucked
+   behind them (aky, 2026-12-27) */
+.folder-sheet {
+  position: relative;
+  border: 2.5px solid var(--icon-line);
+  border-radius: 26px 22px 28px 20px / 22px 27px 20px 26px;
+  background-color: var(--ground);
+  box-shadow: 5px 6px 0 -1px var(--art-rose), 5px 6px 0 1.5px var(--icon-line);
+}
+.folder-tab {
+  position: relative;
+  border: 2.5px solid var(--art-ink);
+  border-bottom: 0;
+  border-radius: 18px 14px 0 0 / 15px 19px 0 0;
+  background-color: var(--art-butter);
+}
+.folder-tab[aria-current='page'] {
+  z-index: 1;
+  /* covers the sheet's top line, so the two read as one piece */
+  margin-bottom: -2.5px;
+  border-color: var(--icon-line);
+  background-color: var(--ground);
+}

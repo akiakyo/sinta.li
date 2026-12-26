@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import { api, ApiError } from '../../shared/api';
 import { buttonClass } from '../../shared/button';
 import { Page, PageTitle } from '../../shared/layout';
+import { Bone, Skeleton } from '../../shared/skeleton/skeleton';
 import { BrokenArt } from '../art/broken-art';
 
 const HomeLink = () => (
@@ -54,9 +55,19 @@ export function PreviewPage() {
         <HomeLink />
       </Page>
     );
-  if (!link) return <Page>
-      <p className="text-muted">Looking up this link…</p>
-    </Page>;
+  if (!link)
+    return (
+      <Page>
+        <Skeleton label="Looking up this link">
+          <Bone className="h-11 w-3/4" />
+          <Bone className="mt-4 mb-10 h-5 w-2/3" />
+          <div className="border-y border-line py-6">
+            <Bone className="h-7 w-full" />
+          </div>
+          <Bone className="mx-auto mt-8 h-12 w-32" />
+        </Skeleton>
+      </Page>
+    );
   return (
     <Page>
       <PageTitle title={`sinta.li/${slug}`}>Made on {new Date(link.createdAt).toLocaleDateString('en-US', { dateStyle: 'long' })}. It goes to:</PageTitle>

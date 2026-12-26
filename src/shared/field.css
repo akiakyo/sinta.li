@@ -1,0 +1,26 @@
+/* fields drawn with the same ink line and hand-cut corners as the buttons (aky, 2026-12-27) */
+.art-field {
+  border: 2.5px solid var(--icon-line);
+  border-radius: 16px 13px 17px 12px / 13px 17px 12px 16px;
+  background-color: var(--field);
+  overflow: hidden;
+}
+.art-field:focus-within {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.art-field[data-error] {
+  border-color: var(--danger);
+}
+.art-field[data-error]:focus-within {
+  outline-color: var(--danger);
+}
+
+/* the fixed part of a value, on its own slip of paper */
+.field-prefix {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  border-right: 2.5px solid var(--icon-line);
+  background-color: var(--paper-button);
+}

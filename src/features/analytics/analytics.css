@@ -1,0 +1,40 @@
+.live-dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--icon-line);
+  border-radius: 50% 46% 52% 45%;
+  background-color: var(--icon-fill);
+}
+
+/* bars cut from the same paper as the buttons (aky, 2026-12-27) */
+.day-bar {
+  width: 100%;
+  max-width: 44px;
+  min-height: 3px;
+  border: 2px solid var(--icon-line);
+  border-bottom: 0;
+  border-radius: 5px 4px 0 0;
+  background-color: var(--icon-fill);
+  transition: height 0.4s var(--ease-out);
+}
+.day-bar[data-empty] {
+  border: 0;
+  background-color: transparent;
+}
+
+.share-bar {
+  height: 10px;
+  min-width: 6px;
+  border: 2px solid var(--icon-line);
+  border-radius: 3px 5px 4px 3px;
+  background-color: var(--icon-fill);
+  transition: width 0.4s var(--ease-out);
+}
+
+/* a number gives a small hop when it changes */
+.has-motion .count-in {
+  animation: count-in 0.35s var(--ease-out);
+}
+@keyframes count-in {
+  from { opacity: 0; transform: translateY(6px); }
+}

@@ -1,4 +1,5 @@
 import { followLink, handleApi } from './links/routes';
+import { recordCheck } from './stats/store';
 import type { Env } from './shared/env';
 
 const PAGES = new Set(['/', '/qr', '/about']);
@@ -14,7 +15,7 @@ async function page(req: Request, env: Env, status: number, index: boolean): Pro
 export default {
   async fetch(req, env, ctx) {
     const { pathname } = new URL(req.url);
-    if (pathname.startsWith('/api/')) return handleApi(req, env, pathname);
+    if (pathname.startsWith('/api/')) return handleApi(req, env, ctx, pathname);
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response(null, { status: 405 });
 
     const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
@@ -34,5 +35,9 @@ export default {
       }
     }
     return page(req, env, 404, false);
+  },
+
+  async scheduled(event, env) {
+    await recordCheck(env, event.scheduledTime);
   },
 } satisfies ExportedHandler<Env>;

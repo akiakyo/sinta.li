@@ -1,0 +1,13 @@
+/* blank paper where the words will be, cut to the same size so nothing jumps (aky, 2026-12-27).
+   the whole group fades as one layer, which is easy on cheap phones */
+.skeleton {
+  display: block;
+  border-radius: 7px 5px 8px 5px;
+  background-color: var(--line);
+}
+.has-motion .skeleton-group {
+  animation: skeleton-breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes skeleton-breathe {
+  to { opacity: 0.45; }
+}

@@ -47,7 +47,7 @@ export function Layout() {
             <NavLink
               key={to}
               to={to}
-              className={`${phone ? 'flex' : 'hidden sm:flex'} min-h-11 items-center px-2 text-[15px] text-nowrap text-muted underline-offset-8 hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand aria-[current=page]:underline aria-[current=page]:decoration-2 sm:px-3`}
+              className={`${phone ? 'flex' : 'hidden sm:flex'} min-h-11 items-center px-2 text-[15px] text-nowrap text-muted hover:text-ink aria-[current=page]:font-semibold aria-[current=page]:text-brand sm:px-3`}
             >
               <span className="mr-1.5 hidden sm:block">
                 <Icon name={icon} size={24} />
@@ -76,7 +76,7 @@ export function Layout() {
               <ul className="mt-1">
                 {links.map(([to, label]) => (
                   <li key={to}>
-                    <Link to={to} className="inline-flex min-h-11 items-center underline-offset-4 hover:text-brand hover:underline">
+                    <Link to={to} className="inline-flex min-h-11 items-center hover:text-brand">
                       {label}
                     </Link>
                   </li>
@@ -91,7 +91,7 @@ export function Layout() {
               Built with heart <Icon name="heart" size={22} /> by the
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <a href="https://sintachat.com" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand underline underline-offset-4">
+              <a href="https://sintachat.com" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand hover:text-brand-hover">
                 <img src="/sintachat.png" alt="" width="28" height="28" />
                 SintaChat
               </a>

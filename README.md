@@ -25,12 +25,12 @@ Nothing to run, as long as both accounts stay on their free plans:
 | Cloudflare Workers | 100,000 requests a day | visits fail until midnight UTC, no bill |
 | Turso | 5 GB, 10 million writes and 500 million reads a month | keep overages turned off in the Turso settings |
 
-Each visit to a short link is one request, one read and one write. The domain name is paid yearly to its registrar.
+Each visit to a short link is one request, one read and five small writes, so the Turso plan covers about 2 million clicks a month. Pages with live numbers ask again every 10 to 20 seconds, only while someone is looking. The uptime check runs every five minutes on a free cron trigger. The domain name is paid yearly to its registrar.
 
 ## First release
 
 1. Make a free Turso account and a database, then copy its URL and a token.
-2. Create the table:
+2. Create the tables:
 
    ```powershell
    $env:TURSO_URL = "libsql://your-database.turso.io"
@@ -59,6 +59,6 @@ UPDATE links SET status = 'blocked' WHERE slug = 'the-ending';
 
 ## Where things are
 
-- `worker/links` the link rules, storage and routes
+- `worker/links` the link rules, storage and routes, `worker/stats` the click counts and uptime
 - `src/features` one folder per screen, plus `art` for the collage pieces
 - `src/shared/icons` the crayon icon set, `src/shared/brand` the logo

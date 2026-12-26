@@ -24,7 +24,7 @@ export function AboutPage() {
         </p>
       </Part>
       <Part id="what-we-keep" icon="box" title="What we keep">
-        <p>For each short link: its ending, the address it goes to, the day it was made and how many times it was opened. We don’t save who made it or who clicked it.</p>
+        <p>For each short link: its ending, the address it goes to, the day it was made and its click counts: by hour, by country and by the app or site it was opened from. They’re only totals. We don’t save who made a link or who clicked it, and there are no IP addresses in our database.</p>
         <p>The list of links you made lives in your browser. It’s also what lets you delete them, so a link can’t be deleted once that list is cleared.</p>
         <p>QR codes are made on your device. Wi-Fi passwords never reach us.</p>
       </Part>
@@ -33,7 +33,7 @@ export function AboutPage() {
         <p>
           Found one? Send it to
           <br />
-          <a href="mailto:official.sintachat@gmail.com" className="font-semibold text-brand underline underline-offset-4">
+          <a href="mailto:official.sintachat@gmail.com" className="font-semibold text-brand">
             official.sintachat@gmail.com
           </a>
           .

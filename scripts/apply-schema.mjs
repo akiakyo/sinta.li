@@ -1,4 +1,4 @@
-// creates the links table in the real turso database. set TURSO_URL and TURSO_TOKEN first.
+// creates the tables in the real turso database. set TURSO_URL and TURSO_TOKEN first.
 import { readFileSync } from 'node:fs';
 
 const { TURSO_URL, TURSO_TOKEN } = process.env;
@@ -10,7 +10,7 @@ const res = await fetch(`${TURSO_URL.replace(/^libsql:/, 'https:')}/v2/pipeline`
   method: 'POST',
   headers: { authorization: `Bearer ${TURSO_TOKEN}`, 'content-type': 'application/json' },
   body: JSON.stringify({
-    requests: [{ type: 'execute', stmt: { sql: readFileSync('db/schema.sql', 'utf8') } }, { type: 'close' }],
+    requests: [{ type: 'sequence', sql: readFileSync('db/schema.sql', 'utf8') }, { type: 'close' }],
   }),
 });
 const text = await res.text();
@@ -18,4 +18,4 @@ if (!res.ok || JSON.parse(text).results[0].type !== 'ok') {
   console.error('the schema was not applied:', res.status, text);
   process.exit(1);
 }
-console.log('the links table is ready');
+console.log('the tables are ready');

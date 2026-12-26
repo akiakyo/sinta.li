@@ -1,4 +1,4 @@
-import { query } from '../db/turso';
+import { batch, query } from '../db/turso';
 import type { Env } from '../shared/env';
 
 export interface Link {
@@ -26,8 +26,6 @@ export async function findLink(env: Env, slug: string): Promise<Link | null> {
   return (await query<Link>(env, 'SELECT url, status, created_at FROM links WHERE slug = ?', [slug])).rows[0] ?? null;
 }
 
-export const countClick = (env: Env, slug: string) => query(env, 'UPDATE links SET clicks = clicks + 1 WHERE slug = ?', [slug]);
-
 /** the row stays so nobody can claim the ending later and point old posters somewhere else */
 export async function deleteLink(env: Env, slug: string, keyHash: string): Promise<boolean> {
   const { changed } = await query(
@@ -35,7 +33,9 @@ export async function deleteLink(env: Env, slug: string, keyHash: string): Promi
     "UPDATE links SET status = 'deleted', url = '' WHERE slug = ? AND key_hash = ? AND status = 'live'",
     [slug, keyHash],
   );
-  return changed === 1;
+  if (changed !== 1) return false;
+  await batch(env, [['DELETE FROM tallies WHERE slug = ?', [slug]]]);
+  return true;
 }
 
 export async function readClicks(env: Env, slugs: string[]) {

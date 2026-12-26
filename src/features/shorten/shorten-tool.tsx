@@ -21,6 +21,18 @@ export function ShortenTool() {
     if (made) result.current?.focus();
   }, [made]);
 
+  // the browser may ask first, or say no. either way the field is ready for a normal paste
+  const pasteOrClear = async () => {
+    setError(undefined);
+    urlInput.current?.focus();
+    if (url) return setUrl('');
+    try {
+      setUrl((await navigator.clipboard.readText()).trim());
+    } catch {
+      // nothing to say: the cursor is already in the field
+    }
+  };
+
   const shorten = async (e: FormEvent) => {
     e.preventDefault();
     if (busy) return;
@@ -59,6 +71,11 @@ export function ShortenTool() {
           placeholder="https://example.com/a-very-long-link"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
+          end={
+            <button type="button" onClick={pasteOrClear} className="min-h-13 shrink-0 px-4 font-semibold text-brand hover:text-brand-hover focus-visible:-outline-offset-4">
+              {url ? 'Clear' : 'Paste'}
+            </button>
+          }
           error={error && error.field !== 'slug' ? error.message : undefined}
         />
         <Field
@@ -77,8 +94,8 @@ export function ShortenTool() {
           hint="Leave it empty and we’ll pick one."
           error={error?.field === 'slug' ? error.message : undefined}
         />
-        <div className="pt-2 text-center">
-          <Button type="submit" look={shown ? 'secondary' : 'primary'} aria-busy={busy}>
+        <div className="pt-2">
+          <Button type="submit" className="min-h-14 w-full text-lg" look={shown ? 'secondary' : 'primary'} aria-busy={busy}>
             {busy ? 'Shortening…' : shown ? 'Shorten Another' : 'Shorten Link'}
           </Button>
         </div>
