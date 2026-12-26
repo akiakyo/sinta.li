@@ -1,6 +1,7 @@
 // the pictures for our social pages, made from the site's own logo, icons and collage art (aky, 2026-12-27)
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import cat from '../../public/sintachat.png';
 import { ChartArt } from '../../src/features/art/chart-art';
 import { HeartLinks } from '../../src/features/art/heart-links';
 import { PhoneArt } from '../../src/features/art/phone-art';
@@ -116,6 +117,29 @@ const wide = (w: number, h: number, size: number) => (
   </div>
 );
 
+/** the wide teaser. without the name it only hints, for posting before the site is ours to show (aky, 2026-12-27) */
+const Teaser = ({ named }: { named?: boolean }) => (
+  <div className="teaser dark">
+    <div className="say">
+      {named && <Name size={84} />}
+      <h1>Something is coming.</h1>
+      <p>It’s short, it’s free, and it’s made for PUPian students and orgs.</p>
+      <small>
+        Built with heart by the <img src={cat} alt="" /> <b>SintaChat</b> developers
+      </small>
+    </div>
+    <Paper w={570} h={540} strips={[[20, 'paper', 'dots'], [54, 'blush', 'graph'], [17, 'maroon'], [9, 'butter']]}>
+      {ring(270, 270, 226)}
+      {ring(270, 270, 250, 'ink', true)}
+      <Line d="M-10 120C50 40 104 84 82 160S-4 276 42 346s74 8 84-58" />
+      <Line d="M430 262h160" color="cream" />
+      <g transform="translate(270 304) scale(1.75)">
+        <HeartLinks at={[0, 0]} />
+      </g>
+    </Paper>
+  </div>
+);
+
 const PAGES: { file: string; w: number; h: number; body: ReactNode }[] = [
   { file: 'profile/profile-light', w: 1080, h: 1080, body: <div className="face"><Mark size={760} /></div> },
   { file: 'profile/profile-dark', w: 1080, h: 1080, body: <div className="face dark"><Mark size={760} /></div> },
@@ -211,6 +235,8 @@ const PAGES: { file: string; w: number; h: number; body: ReactNode }[] = [
       </div>
     ),
   },
+  { file: 'pubmats/something-is-coming', w: 2180, h: 1080, body: <Teaser /> },
+  { file: 'pubmats/something-is-coming-with-name', w: 2180, h: 1080, body: <Teaser named /> },
   { file: 'stories/story-coming-soon', w: 1080, h: 1920, body: <Story title="Coming soon" text="Free short links and QR codes for PUPian students and orgs" foot="From the SintaChat developers" /> },
   { file: 'stories/story-launch', w: 1080, h: 1920, body: <Story title="Shorten links with love." text="Paste a long link, get a short one with a QR code. No ads, no sign-up." foot="Try it at sinta.li" /> },
 ];

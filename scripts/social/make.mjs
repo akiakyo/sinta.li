@@ -1,4 +1,4 @@
-// node scripts/social/make.mjs <folder>: draws every picture in pages.tsx with microsoft edge
+// node scripts/social/make.mjs <folder> [part of a name]: draws the pictures in pages.tsx with microsoft edge
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -8,7 +8,7 @@ import { build } from 'esbuild';
 
 const out = resolve(process.argv[2] ?? 'social');
 const temp = mkdtempSync(join(tmpdir(), 'sinta-social-'));
-await build({ entryPoints: ['scripts/social/pages.tsx'], bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', outfile: join(temp, 'pages.cjs'), loader: { '.css': 'empty' }, logLevel: 'error' });
+await build({ entryPoints: ['scripts/social/pages.tsx'], bundle: true, platform: 'node', format: 'cjs', jsx: 'automatic', outfile: join(temp, 'pages.cjs'), loader: { '.css': 'empty', '.png': 'dataurl' }, logLevel: 'error' });
 const { pages } = (await import(pathToFileURL(join(temp, 'pages.cjs')))).default;
 const font = (file) => `url(data:font/woff2;base64,${readFileSync(`node_modules/${file}`, 'base64')})`;
 const css = `@font-face{font-family:SintaSerif;src:${font('@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2')}}
@@ -36,7 +36,7 @@ const send = (method, params = {}) => new Promise((r) => {
 });
 
 await send('Page.enable');
-for (const { file, w, h, html } of pages) {
+for (const { file, w, h, html } of pages.filter((p) => p.file.includes(process.argv[3] ?? ''))) {
   const page = join(temp, 'page.html');
   writeFileSync(page, `<!doctype html><meta charset="utf-8"><style>${css}</style>${html}`);
   await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false });
