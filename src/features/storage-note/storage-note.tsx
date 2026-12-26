@@ -37,7 +37,7 @@ export function StorageNote() {
           <p className="text-[15px] leading-snug text-pretty">
             <strong className="block">Our website has no cookies.</strong>
             We ate them all. No ads and no trackers either: your list of links and your theme stay in this browser.{' '}
-            <Link to="/about#what-we-keep" className="font-semibold text-(--art-maroon)">
+            <Link to="/cookies" className="font-semibold text-(--art-maroon)">
               See what we keep
             </Link>
           </p>

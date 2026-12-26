@@ -1,12 +1,12 @@
 import { Bone, Skeleton } from '../../shared/skeleton/skeleton';
-import { useTotals } from './use-totals';
+import { useLive } from './live';
 import './analytics.css';
 
 const short = (n: number) => n.toLocaleString('en-US', n < 1_000_000 ? {} : { notation: 'compact', maximumFractionDigits: 2 });
 
 /** real counts only. uptime joins in once there is a full day of checks behind it */
 export function LiveStats() {
-  const { totals, failed } = useTotals();
+  const { totals, failed, live } = useLive();
 
   const parts = totals?.links
     ? [
@@ -25,7 +25,7 @@ export function LiveStats() {
           <Bone className="h-5 w-20" />
         </Skeleton>
       )}
-      {parts.length > 0 && <LiveMark />}
+      {parts.length > 0 && live && <LiveMark />}
       {parts.map(([number, what]) => (
         <p key={what} className="text-muted">
           <strong key={number} className="count-in inline-block font-bold text-ink tabular-nums">

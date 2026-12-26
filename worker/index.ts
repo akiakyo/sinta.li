@@ -2,7 +2,7 @@ import { followLink, handleApi } from './links/routes';
 import { recordCheck } from './stats/store';
 import type { Env } from './shared/env';
 
-const PAGES = new Set(['/', '/qr', '/about']);
+const PAGES = new Set(['/', '/qr', '/about', '/terms', '/privacy', '/cookies']);
 
 async function page(req: Request, env: Env, status: number, index: boolean): Promise<Response> {
   const shell = await env.ASSETS.fetch(new Request(new URL('/', req.url)));

@@ -47,3 +47,22 @@ export async function readClicks(env: Env, slugs: string[]) {
   );
   return rows;
 }
+
+/** at most 50 links with their keys, from whatever a page sent */
+export const askedLinks = (links: unknown) =>
+  (Array.isArray(links) ? links : [])
+    .filter((l): l is { slug: string; key: string } => typeof l?.slug === 'string' && typeof l?.key === 'string')
+    .slice(0, 50);
+
+/** clicks for the links whose keys are right. the others are left out */
+export async function readOwn(env: Env, asked: { slug: string; key: string }[]) {
+  if (!asked.length) return [];
+  const rows = new Map((await readClicks(env, asked.map((l) => l.slug))).map((r) => [r.slug, r]));
+  const found = await Promise.all(
+    asked.map(async ({ slug, key }) => {
+      const row = rows.get(slug);
+      return row && row.key_hash === (await hashKey(key)) ? [{ slug, clicks: row.clicks, status: row.status }] : [];
+    }),
+  );
+  return found.flat();
+}

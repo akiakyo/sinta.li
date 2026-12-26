@@ -23,10 +23,10 @@ export const countClick = (env: Env, slug: string, country: string, source: stri
     ),
   ]);
 
-/** null when the key isn't the one this link was made with */
-export async function readLinkStats(env: Env, slug: string, keyHash: string) {
+/** null when the link is gone, or when a key is given and it's the wrong one */
+export async function readLinkStats(env: Env, slug: string, keyHash?: string) {
   const [link, tallies] = await batch(env, [
-    ["SELECT clicks FROM links WHERE slug = ? AND key_hash = ? AND status <> 'deleted'", [slug, keyHash]],
+    ["SELECT clicks FROM links WHERE slug = ? AND key_hash = coalesce(?, key_hash) AND status <> 'deleted'", [slug, keyHash ?? null]],
     ['SELECT kind, name, n FROM tallies WHERE slug = ? ORDER BY n DESC', [slug]],
   ]);
   if (!link.rows[0]) return null;

@@ -25,7 +25,7 @@ Nothing to run, as long as both accounts stay on their free plans:
 | Cloudflare Workers | 100,000 requests a day | visits fail until midnight UTC, no bill |
 | Turso | 5 GB, 10 million writes and 500 million reads a month | keep overages turned off in the Turso settings |
 
-Each visit to a short link is one request, one read and five small writes, so the Turso plan covers about 2 million clicks a month. New totals are pushed to open home pages by a Durable Object, which has its own free 100,000 requests a day and also stops instead of billing. An open list of links asks for its counts every 10 seconds, only while someone is looking. The uptime check runs every five minutes on a free cron trigger. The domain name is paid yearly to its registrar.
+Each visit to a short link is one request, one read and five small writes, so the Turso plan covers about 2 million clicks a month. New totals are pushed to open home pages by a Durable Object, which has its own free 100,000 requests a day and also stops instead of billing. The same connection carries the counts and charts of a visitor's own links, so nothing asks on a timer. The uptime check runs every five minutes on a free cron trigger. The domain name is paid yearly to its registrar.
 
 ## First release
 
@@ -61,4 +61,5 @@ UPDATE links SET status = 'blocked' WHERE slug = 'the-ending';
 
 - `worker/links` the link rules, storage and routes, `worker/stats` the click counts and uptime
 - `src/features` one folder per screen, plus `art` for the collage pieces
+- `src/features/legal` the terms, privacy and cookies pages. Change the date in `legal-page.tsx` when their words change
 - `src/shared/icons` the crayon icon set, `src/shared/brand` the logo

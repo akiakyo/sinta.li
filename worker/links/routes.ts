@@ -3,7 +3,7 @@ import { checkSlug, checkUrl, randomSlug } from './rules';
 import { liveRoom } from '../stats/live-room';
 import { isRobot, sourceOf } from '../stats/sources';
 import { countClick, countLink, readLinkStats, readTotals } from '../stats/store';
-import { addLink, deleteLink, findLink, hashKey, readClicks } from './store';
+import { askedLinks, addLink, deleteLink, findLink, hashKey, readOwn } from './store';
 
 const json = (body: unknown, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const problem = (status: number, message: string, field?: 'url' | 'slug') => json({ message, field }, status);
@@ -55,18 +55,7 @@ async function create(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
 
 async function clicks(req: Request, env: Env): Promise<Response> {
   const { links } = await readBody(req);
-  const asked = (Array.isArray(links) ? links : [])
-    .filter((l): l is { slug: string; key: string } => typeof l?.slug === 'string' && typeof l?.key === 'string')
-    .slice(0, 50);
-  if (!asked.length) return json({ links: [] });
-  const rows = new Map((await readClicks(env, asked.map((l) => l.slug))).map((r) => [r.slug, r]));
-  const found = await Promise.all(
-    asked.map(async ({ slug, key }) => {
-      const row = rows.get(slug);
-      return row && row.key_hash === (await hashKey(key)) ? [{ slug, clicks: row.clicks, status: row.status }] : [];
-    }),
-  );
-  return json({ links: found.flat() });
+  return json({ links: await readOwn(env, askedLinks(links)) });
 }
 
 export async function handleApi(req: Request, env: Env, ctx: ExecutionContext, path: string): Promise<Response> {
@@ -115,7 +104,7 @@ export async function followLink(req: Request, env: Env, ctx: ExecutionContext, 
     const country = typeof req.cf?.country === 'string' ? req.cf.country : 'XX';
     ctx.waitUntil(
       countClick(env, slug, country, sourceOf(req.headers.get('referer')))
-        .then(() => liveRoom(env).changed())
+        .then(() => liveRoom(env).changed(slug))
         .catch(console.error),
     );
   }

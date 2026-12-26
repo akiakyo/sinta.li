@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { Field } from '../../shared/field';
 import { Icon } from '../../shared/icons/icon';
+import { Agreement } from '../legal/agreement';
 import { QrMaker } from './qr-maker';
 import { wifiText } from './wifi';
 
@@ -92,6 +93,9 @@ export function QrTool() {
             first.current?.focus();
           }}
         />
+        <div className="mt-7">
+          <Agreement by="downloading a QR code" />
+        </div>
       </div>
     </>
   );

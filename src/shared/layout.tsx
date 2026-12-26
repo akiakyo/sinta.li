@@ -16,7 +16,7 @@ const NAV = [
 
 const FOOTER = [
   { title: 'Make', links: [['/', 'Short Link'], ['/qr', 'QR Code']] },
-  { title: 'sinta.li', links: [['/about', 'About'], ['/about#what-we-keep', 'What We Keep'], ['/about#rules', 'What Isn’t Allowed']] },
+  { title: 'sinta.li', links: [['/about', 'About'], ['/terms', 'Terms of Service'], ['/privacy', 'Privacy Policy'], ['/cookies', 'Use of Cookies']] },
 ] as const;
 
 export const WIDE = 'mx-auto w-full max-w-280 px-5';

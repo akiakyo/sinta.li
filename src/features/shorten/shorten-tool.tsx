@@ -3,6 +3,7 @@ import { api, ApiError, shortUrl, showUrl } from '../../shared/api';
 import { Button } from '../../shared/button';
 import { CopyButton } from '../../shared/copy-button';
 import { Field } from '../../shared/field';
+import { Agreement } from '../legal/agreement';
 import { saveLink, useSavedLinks, type SavedLink } from '../my-links/saved-links';
 import { QrMaker } from '../qr/qr-maker';
 
@@ -98,6 +99,9 @@ export function ShortenTool() {
           <Button type="submit" className="min-h-14 w-full text-lg" look={shown ? 'secondary' : 'primary'} aria-busy={busy}>
             {busy ? 'Shortening…' : shown ? 'Shorten Another' : 'Shorten Link'}
           </Button>
+          <div className="mt-6">
+            <Agreement by="shortening a link" />
+          </div>
         </div>
       </form>
 

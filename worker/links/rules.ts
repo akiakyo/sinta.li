@@ -4,7 +4,7 @@
 const ALPHABET = '23456789abcdefghjkmnpqrstuvwxyz';
 
 const RESERVED = new Set([
-  'api', 'assets', 'qr', 'about', 'admin', 'login', 'signup', 'account', 'help', 'terms', 'privacy',
+  'api', 'assets', 'qr', 'about', 'admin', 'login', 'signup', 'account', 'help', 'terms', 'privacy', 'cookies',
   'report', 'support', 'security', 'official', 'sintachat', 'index', 'favicon', 'logo', 'robots',
 ]);
 

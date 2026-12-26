@@ -1,18 +1,8 @@
-import { useState } from 'react';
-import { api, ApiError } from '../../shared/api';
-import { useLive } from '../../shared/use-live';
-import type { SavedLink } from '../my-links/saved-links';
 import { AnalyticsSkeleton } from './analytics-skeleton';
 import { clicksByDay, type Count } from './by-day';
+import { useLive } from './live';
 import { LiveMark } from './live-stats';
 import './analytics.css';
-
-interface Stats {
-  clicks: number;
-  hours: Count[];
-  countries: Count[];
-  sources: Count[];
-}
 
 const names = new Intl.DisplayNames('en', { type: 'region' });
 const countryName = (code: string) => {
@@ -43,31 +33,18 @@ const Shares = ({ title, counts }: { title: string; counts: Count[] }) => {
   );
 };
 
-/** one link's clicks, refreshed while it is open */
-export function LinkAnalytics({ link: { slug, key } }: { link: SavedLink }) {
-  const [stats, setStats] = useState<Stats>();
-  const [error, setError] = useState('');
-  useLive(
-    () =>
-      void api<Stats>(`/links/${slug}/stats`, { key }).then(
-        (s) => {
-          setStats(s);
-          setError('');
-        },
-        (err: ApiError) => setError(err.message),
-      ),
-    10,
-    slug,
-  );
+/** one link's clicks. the server sends new ones as they happen */
+export function LinkAnalytics({ slug }: { slug: string }) {
+  const { charts, chartError, live } = useLive();
+  const stats = charts[slug];
 
-  if (!stats)
-    return error ? (
+  if (stats === null || (!stats && chartError))
+    return (
       <p role="alert" className="py-4 text-danger">
-        {error}
+        {chartError || 'This link isn’t here anymore.'}
       </p>
-    ) : (
-      <AnalyticsSkeleton />
     );
+  if (!stats) return <AnalyticsSkeleton />;
   if (!stats.clicks) return <p className="py-4 text-muted">No clicks yet. Share the link and they’ll show up here by themselves.</p>;
 
   const days = clicksByDay(stats.hours, 7);
@@ -79,9 +56,11 @@ export function LinkAnalytics({ link: { slug, key } }: { link: SavedLink }) {
       <div>
         <div className="flex items-center justify-between gap-4">
           <h4 className="font-semibold">
-            <span className="tabular-nums">{week.toLocaleString('en-US')}</span> {week === 1 ? 'click' : 'clicks'} in the last 7 days
+            <span key={week} className="count-in inline-block tabular-nums">
+              {week.toLocaleString('en-US')}
+            </span> {week === 1 ? 'click' : 'clicks'} in the last 7 days
           </h4>
-          <LiveMark />
+          {live && <LiveMark />}
         </div>
         <ol className="mt-4 grid grid-cols-7 gap-1.5 sm:gap-3">
           {days.map(({ date, clicks }, i) => (
@@ -104,11 +83,6 @@ export function LinkAnalytics({ link: { slug, key } }: { link: SavedLink }) {
         <Shares title="Countries" counts={merge(stats.countries.map((c) => ({ ...c, name: countryName(c.name) })))} />
         <Shares title="Where they came from" counts={stats.sources} />
       </div>
-      {error && (
-        <p role="alert" className="text-sm text-danger">
-          {error}
-        </p>
-      )}
     </div>
   );
 }

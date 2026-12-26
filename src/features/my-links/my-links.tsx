@@ -1,38 +1,21 @@
-import { useState } from 'react';
-import { api, showUrl, shortUrl } from '../../shared/api';
+import { useEffect, useState } from 'react';
+import { showUrl, shortUrl } from '../../shared/api';
 import { Button } from '../../shared/button';
 import { CopyButton } from '../../shared/copy-button';
 import { Icon } from '../../shared/icons/icon';
 import { Bone, Skeleton } from '../../shared/skeleton/skeleton';
-import { useLive } from '../../shared/use-live';
 import { LinkAnalytics } from '../analytics/link-analytics';
+import { useLive, watch } from '../analytics/live';
 import { DeleteDialog } from './delete-dialog';
 import { useSavedLinks, type SavedLink } from './saved-links';
 
-type Stat = { slug: string; clicks: number; status: 'live' | 'deleted' | 'blocked' };
-
 export function MyLinks() {
   const links = useSavedLinks();
-  const [stats, setStats] = useState<Record<string, Stat>>({});
-  const [failed, setFailed] = useState(false);
+  const { counts, counted, failed } = useLive();
   const [open, setOpen] = useState<string>();
-  const [counted, setCounted] = useState<SavedLink[]>();
   const [deleting, setDeleting] = useState<SavedLink>();
 
-  useLive(
-    () => {
-      if (!links.length) return;
-      api<{ links: Stat[] }>('/clicks', { method: 'POST', body: { links: links.map(({ slug, key }) => ({ slug, key })) } })
-        .then((res) => {
-          setStats(Object.fromEntries(res.links.map((l) => [l.slug, l])));
-          // anything still missing now isn't in the database
-          setCounted(links);
-        })
-        .catch(() => setFailed(true)); // the list still works without the counts
-    },
-    10,
-    links,
-  );
+  useEffect(() => watch(links, open), [links, open]);
 
   if (!links.length) return null;
   return (
@@ -43,7 +26,7 @@ export function MyLinks() {
       <p className="mt-1 text-muted">Kept in this browser only. Clearing your browsing data clears this list.</p>
       <ul className="mt-4 divide-y divide-line border-y border-line">
         {links.map((link) => {
-          const stat = stats[link.slug];
+          const stat = counts[link.slug];
           return (
             <li key={link.slug} className="page-in py-4">
               <div className="flex items-baseline justify-between gap-4">
@@ -56,7 +39,7 @@ export function MyLinks() {
                   </Skeleton>
                 )}
                 {stat && (
-                  <span className="shrink-0 text-sm text-muted tabular-nums">
+                  <span key={stat.clicks} className="count-in shrink-0 text-sm text-muted tabular-nums">
                     {stat.status === 'blocked' ? 'Turned off' : `${stat.clicks.toLocaleString('en-US')} ${stat.clicks === 1 ? 'click' : 'clicks'}`}
                   </span>
                 )}
@@ -78,7 +61,7 @@ export function MyLinks() {
                   <span>Delete</span>
                 </Button>
               </div>
-              {open === link.slug && <LinkAnalytics link={link} />}
+              {open === link.slug && <LinkAnalytics slug={link.slug} />}
             </li>
           );
         })}
