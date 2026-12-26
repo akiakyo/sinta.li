@@ -3,13 +3,10 @@ import { api, ApiError, shortUrl, showUrl } from '../../shared/api';
 import { Button } from '../../shared/button';
 import { CopyButton } from '../../shared/copy-button';
 import { Field } from '../../shared/field';
-import { PageTitle } from '../../shared/layout';
-import { HomeArt } from '../art/home-art';
-import { MyLinks } from '../my-links/my-links';
 import { saveLink, useSavedLinks, type SavedLink } from '../my-links/saved-links';
 import { QrMaker } from '../qr/qr-maker';
 
-export function ShortenPage() {
+export function ShortenTool() {
   const [url, setUrl] = useState('');
   const [slug, setSlug] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,15 +46,13 @@ export function ShortenPage() {
 
   return (
     <>
-      <PageTitle title="Make your link short.">Paste a long one and get a short one, with a QR code to match.</PageTitle>
-      <HomeArt />
+      <h2 className="mb-6 font-serif text-3xl">Shorten a long link</h2>
 
       <form onSubmit={shorten} noValidate className="space-y-6">
         <Field
           id="url"
           ref={urlInput}
           label="Your long link"
-          icon="link"
           type="url"
           inputMode="url"
           autoComplete="off"
@@ -70,7 +65,6 @@ export function ShortenPage() {
           id="slug"
           ref={slugInput}
           label="Your own ending"
-          icon="pen"
           optional
           prefix="sinta.li/"
           autoComplete="off"
@@ -84,26 +78,24 @@ export function ShortenPage() {
           error={error?.field === 'slug' ? error.message : undefined}
         />
         <div className="pt-2 text-center">
-          <Button type="submit" aria-busy={busy}>
-            {busy ? 'Shortening…' : 'Shorten Link'}
+          <Button type="submit" look={shown ? 'secondary' : 'primary'} aria-busy={busy}>
+            {busy ? 'Shortening…' : shown ? 'Shorten Another' : 'Shorten Link'}
           </Button>
         </div>
       </form>
 
       {shown && (
-        <section aria-label="Your short link" className="mt-12 border-t border-line pt-10 text-center">
-          <h2 ref={result} tabIndex={-1} className="font-serif text-3xl break-words outline-none sm:text-4xl">
+        <section key={shown.slug} aria-label="Your short link" className="result-pop mt-12 border-t border-line pt-10 text-center">
+          <h3 ref={result} tabIndex={-1} className="font-serif text-3xl break-words outline-none sm:text-4xl">
             sinta.li/{shown.slug}
-          </h2>
+          </h3>
           <p className="mx-auto mt-2 max-w-sm truncate text-muted">Goes to {showUrl(shown.url)}</p>
           <div className="mt-6 mb-10">
             <CopyButton text={shortUrl(shown.slug)} />
           </div>
-          <QrMaker key={shown.slug} text={shortUrl(shown.slug)} name={`sinta-li-${shown.slug}`} alt={`QR code for sinta.li/${shown.slug}`} />
+          <QrMaker quiet text={shortUrl(shown.slug)} name={`sinta-li-${shown.slug}`} alt={`QR code for sinta.li/${shown.slug}`} />
         </section>
       )}
-
-      <MyLinks />
     </>
   );
 }

@@ -3,8 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { AboutPage } from './features/about/about-page';
 import { PreviewPage } from './features/preview/preview-page';
-import { QrPage } from './features/qr/qr-page';
-import { ShortenPage } from './features/shorten/shorten-page';
+import { HomePage } from './features/home/home-page';
 import { Layout } from './shared/layout';
 import './styles/theme.css';
 
@@ -12,8 +11,8 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { path: '/', element: <ShortenPage /> },
-      { path: '/qr', element: <QrPage /> },
+      // one page with two tabs, kept as a parent so moving between them doesn't start it over
+      { element: <HomePage />, children: [{ path: '/', element: null }, { path: '/qr', element: null }] },
       { path: '/about', element: <AboutPage /> },
       { path: '*', element: <PreviewPage /> },
     ],

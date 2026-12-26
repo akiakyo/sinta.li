@@ -1,0 +1,50 @@
+/* buttons as cut paper: an ink outline, crayon grain, and a colored sheet behind that the button
+   presses down onto (aky, 2026-12-27). the grain is one small picture the browser draws once and repeats */
+.art-button {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.6 -1.35'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)' opacity='.3'/%3E%3C/svg%3E");
+  --sheet: var(--icon-fill);
+  border: 2.5px solid var(--icon-line);
+  /* corners that don't quite match, like something cut by hand */
+  border-radius: 26px 22px 28px 20px / 24px 28px 20px 26px;
+  background-image: var(--grain);
+  box-shadow: 3px 4px 0 -1px var(--sheet), 3px 4px 0 1.5px var(--icon-line);
+  transition: transform 0.12s var(--ease-out), box-shadow 0.12s var(--ease-out), background-color 0.15s ease;
+}
+
+.art-button:active {
+  transform: translate(3px, 4px);
+  box-shadow: 0 0 0 -1px var(--sheet), 0 0 0 0 var(--icon-line);
+}
+
+/* a narrower cut for the second choice, on plain paper */
+.art-secondary {
+  --sheet: var(--art-butter);
+  border-radius: 22px 27px 20px 26px / 27px 21px 26px 22px;
+}
+
+/* the tab that isn't open is a loose piece of paper. the open one joins the sheet under it */
+.tab-paper {
+  border: 2.5px solid var(--art-ink);
+  border-radius: 18px 14px 19px 13px / 15px 19px 13px 18px;
+  background-color: var(--art-cream);
+  box-shadow: 2px 3px 0 var(--art-ink);
+}
+.tab-paper[aria-current='page'] {
+  border-color: transparent;
+  border-radius: 18px 16px 0 0;
+  background-color: var(--ground);
+  box-shadow: none;
+}
+
+/* a crayon line under text-only buttons */
+.art-quiet > span:last-child {
+  background: linear-gradient(var(--icon-fill), var(--icon-fill)) no-repeat 0 100% / 0 3px;
+  transition: background-size 0.2s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .art-quiet:hover > span:last-child {
+    background-size: 100% 3px;
+  }
+}
+
+/* forced-colors mode drops the shadow and the grain; the border still draws the button */

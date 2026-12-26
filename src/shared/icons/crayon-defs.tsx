@@ -1,5 +1,5 @@
 // the hand-drawn look: a slight wobble on the edges and paper grain, the same hand as cogniadevs (aky, 2026-12-27).
-// drawn once in the layout. for still things only, never on something that moves (low-end phones).
+// drawn once in the layout. for small icons and still art only: it is slow on anything big that moves.
 export const CrayonDefs = () => (
   <svg width="0" height="0" aria-hidden="true" className="absolute">
     <defs>
@@ -24,9 +24,6 @@ export const CrayonDefs = () => (
       </pattern>
       <pattern id="art-graph" width="16" height="16" patternUnits="userSpaceOnUse">
         <path d="M16 0H0V16" fill="none" stroke="var(--art-maroon)" strokeWidth="0.6" opacity="0.4" />
-      </pattern>
-      <pattern id="art-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <path d="M0 0V5" stroke="var(--art-ink)" strokeWidth="1.1" />
       </pattern>
     </defs>
   </svg>

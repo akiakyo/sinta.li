@@ -27,7 +27,7 @@ export function DeleteDialog({ link, onClose }: { link: SavedLink; onClose: () =
   };
 
   return (
-    <dialog ref={dialog} onClose={onClose} aria-labelledby="delete-title" className="m-auto w-[min(26rem,calc(100%-2.5rem))] rounded-3xl border border-line bg-ground p-6 text-ink backdrop:bg-black/60">
+    <dialog ref={dialog} onClose={onClose} aria-labelledby="delete-title" className="m-auto w-[min(26rem,calc(100%-2.5rem))] overscroll-contain rounded-3xl border border-line bg-ground p-6 text-ink backdrop:bg-black/60">
       <h2 id="delete-title" className="font-serif text-2xl break-words">
         Delete sinta.li/{link.slug}?
       </h2>

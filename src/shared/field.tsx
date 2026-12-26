@@ -1,10 +1,8 @@
 import type { InputHTMLAttributes, Ref } from 'react';
-import { Icon, type IconName } from './icons/icon';
 
 interface Props extends InputHTMLAttributes<HTMLInputElement> {
   id: string;
   label: string;
-  icon: IconName;
   optional?: boolean;
   prefix?: string;
   hint?: string;
@@ -12,16 +10,15 @@ interface Props extends InputHTMLAttributes<HTMLInputElement> {
   ref?: Ref<HTMLInputElement>;
 }
 
-export function Field({ id, label, icon, optional, prefix, hint, error, ref, ...input }: Props) {
+export function Field({ id, label, optional, prefix, hint, error, ref, ...input }: Props) {
   const note = error ?? hint;
   return (
     <div>
-      <label htmlFor={id} className="mb-2 flex items-center gap-2 font-semibold">
-        <Icon name={icon} />
+      <label htmlFor={id} className="mb-2 block px-4 font-semibold">
         {label} {optional && <span className="font-normal text-muted">(optional)</span>}
       </label>
       <div
-        className={`flex min-h-13 items-center rounded-full border bg-field px-4 focus-within:outline-3 focus-within:outline-offset-2 ${
+        className={`${error ? 'shake ' : ''}flex min-h-13 items-center rounded-full border bg-field px-4 focus-within:outline-3 focus-within:outline-offset-2 ${
           error ? 'border-danger focus-within:outline-danger' : 'border-edge focus-within:outline-brand'
         }`}
       >

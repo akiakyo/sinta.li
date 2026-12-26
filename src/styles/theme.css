@@ -37,6 +37,7 @@
   --icon-line: #1c1014;
   --icon-fill: #dc3a5e;
   --icon-paper: #fbe6d8;
+  --paper-button: #f8ead8;
 
   /* collage art, the same in both themes */
   --art-ink: #1c1014;
@@ -64,6 +65,19 @@
   --danger: #ff8a80;
   --icon-line: #f8ead8;
   --icon-paper: #000000;
+  --paper-button: #2b1a1f;
+}
+
+/* things that sit on the collage keep its printed colors in the dark theme too */
+.on-art:not([aria-current='page']) {
+  --brand: #920022;
+  --brand-hover: #74001b;
+  --on-brand: #ffffff;
+  --soft: #f8ead8;
+  --ink: #1c1014;
+  --paper-button: #f8ead8;
+  --icon-line: #1c1014;
+  --icon-paper: #fbe6d8;
 }
 
 @layer base {

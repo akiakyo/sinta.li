@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react';
 import { Button } from '../../shared/button';
 import { INKS, makeQr, savePng, saveSvg, svgSrc } from './make-qr';
 
-/** the code, its color and logo, and the downloads. an empty text shows a sample */
-export function QrMaker({ text, name, alt, onMissing }: { text: string; name: string; alt: string; onMissing?: () => void }) {
+/** the code, its color and logo, and the downloads. quiet when another button on the screen is the main one. an empty text shows a sample */
+export function QrMaker({ text, name, alt, quiet, onMissing }: { text: string; name: string; alt: string; quiet?: boolean; onMissing?: () => void }) {
   const [ink, setInk] = useState<string>(INKS[0].value);
   const [withLogo, setWithLogo] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -57,8 +57,8 @@ export function QrMaker({ text, name, alt, onMissing }: { text: string; name: st
         </label>
       </fieldset>
 
-      <div className="flex flex-wrap justify-center gap-3">
-        <Button onClick={() => download('png')}>Download PNG</Button>
+      <div className="flex flex-wrap justify-center gap-x-5 gap-y-4">
+        <Button look={quiet ? 'secondary' : 'primary'} onClick={() => download('png')}>Download PNG</Button>
         <Button look="secondary" onClick={() => download('svg')}>
           Download SVG
         </Button>

@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react';
 import { Field } from '../../shared/field';
 import { Icon } from '../../shared/icons/icon';
-import { PageTitle } from '../../shared/layout';
 import { QrMaker } from './qr-maker';
 import { wifiText } from './wifi';
 
-export function QrPage() {
+export function QrTool() {
   const [kind, setKind] = useState<'text' | 'wifi'>('text');
   const [text, setText] = useState('');
   const [wifi, setWifi] = useState({ name: '', password: '' });
@@ -16,7 +15,8 @@ export function QrPage() {
 
   return (
     <>
-      <PageTitle title="Make a QR code.">For a link, a note or your Wi-Fi. It’s made on your device and never sent to us.</PageTitle>
+      <h2 className="font-serif text-3xl">Make a QR code</h2>
+      <p className="mt-1 mb-6 text-pretty text-muted">It’s made on your device and never sent to us.</p>
 
       <fieldset className="mb-6 flex gap-8">
         <legend className="sr-only">What the code is for</legend>
@@ -44,7 +44,6 @@ export function QrPage() {
           id="qr-text"
           ref={first}
           label="Link or text"
-          icon="note"
           placeholder="https://example.com"
           autoCapitalize="none"
           value={text}
@@ -61,7 +60,6 @@ export function QrPage() {
             id="wifi-name"
             ref={first}
             label="Network name"
-            icon="wifi"
             autoCapitalize="none"
             autoComplete="off"
             value={wifi.name}
@@ -74,7 +72,6 @@ export function QrPage() {
           <Field
             id="wifi-password"
             label="Password"
-            icon="key"
             optional
             autoCapitalize="none"
             autoComplete="off"

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { api, ApiError } from '../../shared/api';
 import { buttonClass } from '../../shared/button';
-import { PageTitle } from '../../shared/layout';
+import { Page, PageTitle } from '../../shared/layout';
 import { BrokenArt } from '../art/broken-art';
 
 const HomeLink = () => (
@@ -36,23 +36,29 @@ export function PreviewPage() {
 
   if (error?.status === 404)
     return (
-      <>
+      <Page>
         <PageTitle title="This link isn’t here.">It may have been deleted, or the address has a typo. Check it and try again.</PageTitle>
-        <BrokenArt />
+        <div className="mb-10">
+          <BrokenArt />
+        </div>
         <HomeLink />
-      </>
+      </Page>
     );
   if (error)
     return (
-      <>
+      <Page>
         <PageTitle title={error.status === 410 ? 'This link is turned off.' : 'We couldn’t open this link.'}>{error.message}</PageTitle>
-        <BrokenArt />
+        <div className="mb-10">
+          <BrokenArt />
+        </div>
         <HomeLink />
-      </>
+      </Page>
     );
-  if (!link) return <p className="text-muted">Looking up this link…</p>;
+  if (!link) return <Page>
+      <p className="text-muted">Looking up this link…</p>
+    </Page>;
   return (
-    <>
+    <Page>
       <PageTitle title={`sinta.li/${slug}`}>Made on {new Date(link.createdAt).toLocaleDateString('en-US', { dateStyle: 'long' })}. It goes to:</PageTitle>
       <p className="border-y border-line py-6 text-lg break-all">{link.url}</p>
       <p className="mt-8 text-center">
@@ -60,6 +66,6 @@ export function PreviewPage() {
           Visit Site
         </a>
       </p>
-    </>
+    </Page>
   );
 }

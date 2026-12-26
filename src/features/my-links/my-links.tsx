@@ -36,7 +36,7 @@ export function MyLinks() {
         {links.map((link) => {
           const stat = stats[link.slug];
           return (
-            <li key={link.slug} className="py-4">
+            <li key={link.slug} className="page-in py-4">
               <div className="flex items-baseline justify-between gap-4">
                 <a href={`/${link.slug}+`} className="min-w-0 py-1 font-semibold break-all text-brand underline-offset-4 hover:underline">
                   sinta.li/{link.slug}
@@ -52,7 +52,7 @@ export function MyLinks() {
                 <CopyButton look="quiet" icon label="Copy" name={`sinta.li/${link.slug}`} text={shortUrl(link.slug)} />
                 <Button look="quiet" className="text-muted" aria-label={`Delete sinta.li/${link.slug}`} onClick={() => setDeleting(link)}>
                   <Icon name="trash" size={22} plain />
-                  Delete
+                  <span>Delete</span>
                 </Button>
               </div>
             </li>

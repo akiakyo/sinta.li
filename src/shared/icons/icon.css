@@ -1,0 +1,45 @@
+/* icon animations: short, one time only, moving with transform and opacity. they play when an icon scrolls
+   into view and again when a mouse is over its link, button or label (aky, 2026-12-27) */
+.icon [class^='i-'] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.i-left { --i: i-left 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.i-right { --i: i-right 0.5s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.i-pop { --i: i-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.i-hop { --i: i-hop 0.55s ease-out; }
+.i-rise { --i: i-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.i-turn { --i: i-turn 0.8s ease-in-out; }
+.i-spin { --i: i-spin 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.i-beat { --i: i-beat 0.9s ease-in-out; }
+.i-look { --i: i-look 0.9s ease-in-out; }
+.icon .i-lid { --i: i-lid 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transform-origin: left bottom; }
+.icon .i-grow { --i: i-grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform-origin: bottom; }
+.i-draw { --i: i-draw 0.6s ease-out both; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon[data-play] [class^='i-'] {
+    animation: var(--i);
+    animation-delay: var(--wait, 0s);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :is(a, button, label, [data-lively]):hover .icon [class^='i-'] {
+      animation: var(--i);
+      animation-delay: var(--wait, 0s);
+    }
+  }
+}
+
+@keyframes i-left { from { transform: translate(-5px, 5px); } }
+@keyframes i-right { from { transform: translate(5px, -5px); } }
+@keyframes i-pop { from { opacity: 0; transform: scale(0.9); } }
+@keyframes i-hop { 40% { transform: translateY(-5px); } }
+@keyframes i-rise { from { opacity: 0; transform: translateY(7px); } }
+@keyframes i-turn { 30% { transform: rotate(-22deg); } 60% { transform: rotate(14deg); } }
+@keyframes i-spin { from { transform: rotate(-90deg) scale(0.7); } }
+@keyframes i-beat { 15% { transform: scale(1.14); } 30% { transform: scale(0.97); } 45% { transform: scale(1.1); } 65% { transform: scale(1); } }
+@keyframes i-look { 25% { transform: translateX(-5px); } 65% { transform: translateX(5px); } }
+@keyframes i-lid { 40% { transform: translateY(-3px) rotate(-16deg); } }
+@keyframes i-grow { from { opacity: 0; transform: scaleY(0.6); } }
+@keyframes i-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
