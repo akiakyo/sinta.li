@@ -33,7 +33,7 @@ export function HomePage() {
       <section className={`${WIDE} pt-6 text-center sm:pt-10`}>
         {/* the name itself is the headline (aky, 2026-12-27) */}
         <div className="flex items-center justify-center gap-3 sm:gap-5">
-          <Logo className="page-in size-16 shrink-0 sm:size-24 lg:size-28" />
+          <Logo big className="page-in size-16 shrink-0 sm:size-24 lg:size-28" />
           <Headline text="sinta.li" className="text-6xl leading-[1.1] sm:text-7xl lg:text-8xl" />
         </div>
         <p className="page-in mx-auto mt-5 max-w-150 text-lg text-balance text-muted">

@@ -38,7 +38,7 @@ const PARTS: { art: ReactNode; title: string; text: string; has: string[]; to: '
 export const Features = () => (
   <section aria-labelledby="features">
     <Reveal className="text-center">
-      <Logo className="mx-auto size-20" />
+      <Logo big className="mx-auto size-20" />
       <h2 id="features" className="mt-4 font-serif text-4xl tracking-tight text-balance sm:text-5xl">
         What comes with every link
       </h2>
