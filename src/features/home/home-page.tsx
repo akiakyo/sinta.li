@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router';
+import { Logo } from '../../shared/brand/logo';
 import { Icon } from '../../shared/icons/icon';
 import { usePageTitle, WIDE } from '../../shared/layout';
 import { Headline } from '../../shared/motion/headline';
@@ -30,7 +31,11 @@ export function HomePage() {
   return (
     <>
       <section className={`${WIDE} pt-6 text-center sm:pt-10`}>
-        <Headline text="Shorten links with love" underline className="text-[2.5rem] leading-[1.1] sm:text-6xl lg:text-7xl" />
+        {/* the name itself is the headline (aky, 2026-12-27) */}
+        <div className="flex items-center justify-center gap-3 sm:gap-5">
+          <Logo className="page-in size-16 shrink-0 sm:size-24 lg:size-28" />
+          <Headline text="sinta.li" className="text-6xl leading-[1.1] sm:text-7xl lg:text-8xl" />
+        </div>
         <p className="page-in mx-auto mt-5 max-w-150 text-lg text-balance text-muted">
           A free link shortener and QR code maker for PUPian students and orgs. No ads, no sign-up.
         </p>
