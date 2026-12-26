@@ -240,8 +240,8 @@ Found a harmful link, or have a question? Write to [official.sintachat@gmail.com
 ---
 
 <p align="center">
-  <img src="public/sintachat.png" alt="" width="48"/><br/>
+  <img src="public/favicon.svg" alt="" width="48"/><br/>
   <b>sinta.li</b> · Est. 2026<br/>
-  Built with heart by the SintaChat developers.<br/>
+  Built with heart by the <img src="public/sintachat.png" alt="" width="20" align="center"/> <a href="https://sintachat.com">SintaChat</a> developers<br/>
   <sub>© 2026 SintaChat. All rights reserved.</sub>
 </p>
