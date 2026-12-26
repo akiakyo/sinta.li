@@ -1,0 +1,3 @@
+# local values. copy this file to .dev.vars, then run npm run dev
+TURSO_URL=http://127.0.0.1:3011
+TURSO_TOKEN=local
