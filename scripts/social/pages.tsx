@@ -117,9 +117,9 @@ const wide = (w: number, h: number, size: number) => (
   </div>
 );
 
-/** the wide teaser. without the name it only hints, for posting before the site is ours to show (aky, 2026-12-27) */
+/** the wide teaser. without the name it only hints, for posting before the site is ours to show, on white (aky, 2026-12-27) */
 const Teaser = ({ named }: { named?: boolean }) => (
-  <div className="teaser dark">
+  <div className="teaser">
     <div className="say">
       {named && <Name size={84} />}
       <h1>Something is coming.</h1>
