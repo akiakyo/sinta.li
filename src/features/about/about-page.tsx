@@ -18,6 +18,12 @@ export function AboutPage() {
       <PageTitle title="Short links, no catch.">
         sinta.li is a free link shortener and QR code maker from the people who build SintaChat. There are no ads, no sign-up and no paid plan.
       </PageTitle>
+      <Part icon="cap" title="Built for PUPians">
+        <p>
+          We made sinta.li for students and organizations of the Polytechnic University of the Philippines: sign-up forms, event posters, the block’s drive folder, or a survey for your research.
+        </p>
+        <p>Everyone else is welcome too. It’s a student project, not an official PUP website.</p>
+      </Part>
       <Part icon="eye" title="Check a link before you open it">
         <p>
           Add a plus sign to the end of any sinta.li link, like <strong>sinta.li/my-link+</strong>, to see where it goes first.

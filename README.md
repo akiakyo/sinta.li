@@ -6,7 +6,8 @@
 
 <p align="center">
   <b>Shorten links with love.</b><br/>
-  A free link shortener and QR code maker with live click counts. No ads, no sign-up.<br/>
+  A free link shortener and QR code maker for PUPian students and orgs.<br/>
+  Live click counts, no ads and no sign-up.<br/>
   <sub>Built with heart by the <a href="https://sintachat.com">SintaChat</a> developers</sub>
 </p>
 
@@ -77,6 +78,16 @@ Paste a link, pick your own ending or let us choose one, and share it. You can w
 ### Why "sinta"?
 
 **Sinta** is a Filipino word for someone held dear. It is the same word behind SintaChat, and it's why the logo is two links hooked into a heart.
+
+### Built for PUPians
+
+sinta.li is made for students and organizations of the **Polytechnic University of the Philippines (PUP)**, by student developers from PUP. Use it for:
+
+- **Orgs:** event sign-ups, membership forms, and one QR code on the poster
+- **Classes:** the block's drive folder, with an ending everyone remembers
+- **Students:** portfolios, surveys for research, and bios
+
+Everyone else is welcome to use it too. It's a student project, not an official PUP website.
 
 ### We count clicks, not people
 

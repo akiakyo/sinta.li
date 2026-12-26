@@ -32,7 +32,7 @@ export function HomePage() {
       <section className={`${WIDE} pt-6 text-center sm:pt-10`}>
         <Headline text="Shorten links with love" underline className="text-[2.5rem] leading-[1.1] sm:text-6xl lg:text-7xl" />
         <p className="page-in mx-auto mt-5 max-w-150 text-lg text-balance text-muted">
-          Paste a long link and get a short one with a QR code. Free, with no ads and no sign-up.
+          A free link shortener and QR code maker for PUPian students and orgs. No ads, no sign-up.
         </p>
       </section>
 

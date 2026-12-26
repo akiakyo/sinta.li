@@ -68,7 +68,8 @@ export function Layout() {
               <Logo className="size-9" />
               sinta.li
             </p>
-            <p className="mt-2">No ads, and free as always.</p>
+            <p className="mt-2">For PUPian students and orgs.</p>
+            <p className="mt-1">No ads, and free as always.</p>
           </div>
           {FOOTER.map(({ title, links }) => (
             <nav key={title} aria-label={title}>

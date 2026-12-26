@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "sinta.li: a free link shortener and qr code maker, no ads",
+  "description": "a free link shortener and qr code maker for pupian students and orgs",
   "scripts": {
     "dev": "concurrently -k -n web,db \"vite --port 3010\" \"npm run dev:db\"",
     "dev:db": "node scripts/local-db.mjs",
