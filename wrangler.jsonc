@@ -10,6 +10,9 @@
     { "name": "CREATE_LIMIT", "namespace_id": "7801", "simple": { "limit": 10, "period": 60 } },
     { "name": "READ_LIMIT", "namespace_id": "7802", "simple": { "limit": 60, "period": 60 } }
   ],
+  // pushes the live totals to open pages. free plan too: past its daily limit it stops, it never bills
+  "durable_objects": { "bindings": [{ "name": "LIVE_ROOM", "class_name": "LiveRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["LiveRoom"] }],
   // the health check behind the uptime number
   "triggers": { "crons": ["*/5 * * * *"] },
   "routes": [{ "pattern": "sinta.li", "custom_domain": true }]

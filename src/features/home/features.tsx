@@ -1,16 +1,14 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router';
-import { buttonClass } from '../../shared/button';
 import { Logo } from '../../shared/brand/logo';
 import { Icon } from '../../shared/icons/icon';
 import { Reveal } from '../../shared/motion/reveal';
 import { ChartArt } from '../art/chart-art';
 import { LinkArt } from '../art/link-art';
 import { PhoneArt } from '../art/phone-art';
-import { toTool } from './to-tool';
+import { ToTool } from './to-tool';
 
 // only things that work today. each one is art, words, what is in it, and a way to try it (aky, 2026-12-27)
-const PARTS: { art: ReactNode; title: string; text: string; has: string[]; to: string; action: string }[] = [
+const PARTS: { art: ReactNode; title: string; text: string; has: string[]; to: '/' | '/qr'; action: string }[] = [
   {
     art: <LinkArt />,
     title: 'Short links',
@@ -60,9 +58,9 @@ export const Features = () => (
                 </li>
               ))}
             </ul>
-            <Link to={to} preventScrollReset onClick={toTool} className={`mt-auto self-start ${buttonClass('secondary')}`}>
+            <ToTool to={to} look="secondary" className="mt-auto self-start">
               {action}
-            </Link>
+            </ToTool>
           </Reveal>
         </li>
       ))}

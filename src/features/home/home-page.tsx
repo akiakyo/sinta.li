@@ -11,6 +11,7 @@ import { Closing } from './closing';
 import { Features } from './features';
 import { Ideas } from './ideas';
 import { Stage } from './stage';
+import { useToTool } from './to-tool';
 import { Zeros } from './zeros';
 import './folder.css';
 
@@ -23,6 +24,7 @@ const TABS = [
 export function HomePage() {
   const { pathname } = useLocation();
   const onQr = pathname.startsWith('/qr');
+  useToTool();
   usePageTitle(onQr ? 'Free QR code maker' : 'Free short links and QR codes');
 
   return (

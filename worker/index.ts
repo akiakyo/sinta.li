@@ -12,6 +12,8 @@ async function page(req: Request, env: Env, status: number, index: boolean): Pro
   return res;
 }
 
+export { LiveRoom } from './stats/live-room';
+
 export default {
   async fetch(req, env, ctx) {
     const { pathname } = new URL(req.url);

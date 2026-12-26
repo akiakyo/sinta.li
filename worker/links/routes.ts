@@ -1,5 +1,6 @@
 import type { Env } from '../shared/env';
 import { checkSlug, checkUrl, randomSlug } from './rules';
+import { liveRoom } from '../stats/live-room';
 import { isRobot, sourceOf } from '../stats/sources';
 import { countClick, countLink, readLinkStats, readTotals } from '../stats/store';
 import { addLink, deleteLink, findLink, hashKey, readClicks } from './store';
@@ -39,13 +40,13 @@ async function create(req: Request, env: Env, ctx: ExecutionContext): Promise<Re
 
   if (wanted) {
     if (!(await addLink(env, wanted.value, url.value, keyHash))) return problem(409, 'That ending is taken. Try another one.', 'slug');
-    ctx.waitUntil(countLink(env).catch(console.error));
+    ctx.waitUntil(countLink(env).then(() => liveRoom(env).changed()).catch(console.error));
     return json({ slug: wanted.value, url: url.value, key }, 201);
   }
   for (let tries = 0; tries < 5; tries++) {
     const slug = randomSlug();
     if (await addLink(env, slug, url.value, keyHash)) {
-      ctx.waitUntil(countLink(env).catch(console.error));
+      ctx.waitUntil(countLink(env).then(() => liveRoom(env).changed()).catch(console.error));
       return json({ slug, url: url.value, key }, 201);
     }
   }
@@ -76,6 +77,10 @@ export async function handleApi(req: Request, env: Env, ctx: ExecutionContext, p
     const { success } = await env.READ_LIMIT.limit({ key: visitor(req) });
     if (!success) return problem(429, 'Too many requests. Try again in a minute.');
 
+    if (path === '/api/live') {
+      if (req.headers.get('upgrade') !== 'websocket' || req.headers.get('origin') !== new URL(req.url).origin) return problem(426, 'This address is for our own pages.');
+      return await liveRoom(env).fetch(req);
+    }
     if (path === '/api/clicks' && req.method === 'POST') return await clicks(req, env);
 
     const tracked = /^\/api\/links\/([a-z0-9_-]{3,32})\/stats$/i.exec(path)?.[1].toLowerCase();
@@ -108,7 +113,11 @@ export async function followLink(req: Request, env: Env, ctx: ExecutionContext, 
   if (link?.status !== 'live') return null;
   if (req.method === 'GET' && !isRobot(req.headers.get('user-agent'))) {
     const country = typeof req.cf?.country === 'string' ? req.cf.country : 'XX';
-    ctx.waitUntil(countClick(env, slug, country, sourceOf(req.headers.get('referer'))).catch(console.error));
+    ctx.waitUntil(
+      countClick(env, slug, country, sourceOf(req.headers.get('referer')))
+        .then(() => liveRoom(env).changed())
+        .catch(console.error),
+    );
   }
   // 302 and no-store: a permanent redirect would stay in browsers after the link is deleted
   return new Response(null, { status: 302, headers: { location: link.url, 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });

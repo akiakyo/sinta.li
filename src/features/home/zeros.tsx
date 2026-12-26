@@ -1,11 +1,13 @@
+import type { ReactNode } from 'react';
 import { Reveal } from '../../shared/motion/reveal';
+import { NoAds, NoCookies, NoPrice, NoSignUps } from '../art/zero-art';
 
 // only numbers that are true today
-const ZEROS = [
-  { number: '0', what: 'Ads', more: 'on any page' },
-  { number: '0', what: 'Sign-ups', more: 'just paste a link' },
-  { number: '0', what: 'Cookies', more: 'and no trackers' },
-  { number: '₱0', what: 'To pay', more: 'there’s no paid plan' },
+const ZEROS: { art: ReactNode; what: string; more: string }[] = [
+  { art: <NoAds />, what: '0 ads', more: 'on any page' },
+  { art: <NoSignUps />, what: '0 sign-ups', more: 'just paste a link' },
+  { art: <NoCookies />, what: '0 cookies', more: 'and no trackers' },
+  { art: <NoPrice />, what: '₱0 to pay', more: 'there’s no paid plan' },
 ];
 
 export const Zeros = () => (
@@ -15,13 +17,13 @@ export const Zeros = () => (
         What you won’t find here
       </h2>
     </Reveal>
-    <ul className="mt-12 grid grid-cols-2 gap-y-10 md:grid-cols-4">
-      {ZEROS.map(({ number, what, more }, i) => (
-        <li key={what} className="border-line px-2 text-center odd:border-r md:not-last:border-r">
+    <ul className="mt-12 grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-8 lg:grid-cols-4">
+      {ZEROS.map(({ art, what, more }, i) => (
+        <li key={what} className="text-center">
           <Reveal wait={i * 0.05}>
-            <p className="font-serif text-6xl sm:text-7xl">{number}</p>
-            <p className="mt-2 text-lg font-semibold">{what}</p>
-            <p className="text-muted">{more}</p>
+            {art}
+            <p className="mt-4 font-serif text-2xl">{what}</p>
+            <p className="mt-1 text-muted">{more}</p>
           </Reveal>
         </li>
       ))}

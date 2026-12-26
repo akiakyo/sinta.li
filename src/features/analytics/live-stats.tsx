@@ -1,22 +1,12 @@
-import { useState } from 'react';
-import { api } from '../../shared/api';
 import { Bone, Skeleton } from '../../shared/skeleton/skeleton';
-import { useLive } from '../../shared/use-live';
+import { useTotals } from './use-totals';
 import './analytics.css';
-
-interface Totals {
-  links: number;
-  clicks: number;
-  uptime: { percent: number; days: number } | null;
-}
 
 const short = (n: number) => n.toLocaleString('en-US', n < 1_000_000 ? {} : { notation: 'compact', maximumFractionDigits: 2 });
 
 /** real counts only. uptime joins in once there is a full day of checks behind it */
 export function LiveStats() {
-  const [totals, setTotals] = useState<Totals>();
-  const [failed, setFailed] = useState(false);
-  useLive(() => void api<Totals>('/stats').then(setTotals, () => setFailed(true)), 20, 'totals');
+  const { totals, failed } = useTotals();
 
   const parts = totals?.links
     ? [

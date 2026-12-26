@@ -1,7 +1,5 @@
 import { Icon } from '../../shared/icons/icon';
-import { Link } from 'react-router';
-import { buttonClass } from '../../shared/button';
-import { toTool } from './to-tool';
+import { ToTool } from './to-tool';
 
 export const Closing = () => (
   <section aria-labelledby="closing" className="on-art relative overflow-hidden bg-(--art-blush) px-5 py-20 text-center text-(--art-ink) sm:py-28">
@@ -22,14 +20,9 @@ export const Closing = () => (
         Got a long link?
       </h2>
       <p className="mt-4 text-lg text-balance">Paste it in and get a short one with its own QR code.</p>
-      <Link
-        to="/"
-        preventScrollReset
-        onClick={toTool}
-        className={`mt-8 ${buttonClass('primary')}`}
-      >
+      <ToTool to="/" look="primary" className="mt-8">
         Shorten a Link
-      </Link>
+      </ToTool>
     </div>
   </section>
 );
